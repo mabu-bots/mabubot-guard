@@ -1,0 +1,390 @@
+[
+  {
+    "options": [
+      {
+        "type": 2,
+        "name": "warn",
+        "description": "警告の追加・確認",
+        "options": [
+          {
+            "type": 1,
+            "name": "add",
+            "description": "ユーザーに警告を追加します",
+            "options": [
+              {
+                "name": "user",
+                "description": "警告するユーザー",
+                "required": true,
+                "type": 6
+              },
+              {
+                "type": 3,
+                "name": "reason",
+                "description": "理由",
+                "required": false,
+                "max_length": 500
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "name": "list",
+            "description": "ユーザーの警告履歴を表示します",
+            "options": [
+              {
+                "name": "user",
+                "description": "確認するユーザー",
+                "required": true,
+                "type": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "timeout",
+        "description": "ユーザーをタイムアウトします（最大28日）",
+        "options": [
+          {
+            "name": "user",
+            "description": "対象ユーザー",
+            "required": true,
+            "type": 6
+          },
+          {
+            "type": 3,
+            "name": "duration",
+            "description": "期間（例：10m / 1h / 1d / 30分）",
+            "required": true
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "理由",
+            "required": false,
+            "max_length": 500
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "untimeout",
+        "description": "ユーザーのタイムアウトを解除します",
+        "options": [
+          {
+            "name": "user",
+            "description": "対象ユーザー",
+            "required": true,
+            "type": 6
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "kick",
+        "description": "ユーザーをキックします",
+        "options": [
+          {
+            "name": "user",
+            "description": "対象ユーザー",
+            "required": true,
+            "type": 6
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "理由",
+            "required": false,
+            "max_length": 500
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "ban",
+        "description": "ユーザーをBANします",
+        "options": [
+          {
+            "name": "user",
+            "description": "対象ユーザー",
+            "required": true,
+            "type": 6
+          },
+          {
+            "max_value": 7,
+            "min_value": 0,
+            "type": 4,
+            "name": "delete-days",
+            "description": "削除する過去のメッセージ日数（0〜7）",
+            "required": false
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "理由",
+            "required": false,
+            "max_length": 500
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "unban",
+        "description": "ユーザーのBANを解除します",
+        "options": [
+          {
+            "type": 3,
+            "name": "user-id",
+            "description": "BAN解除するユーザーのID",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "clear",
+        "description": "メッセージを一括削除します",
+        "options": [
+          {
+            "max_value": 100,
+            "min_value": 1,
+            "type": 4,
+            "name": "count",
+            "description": "削除する件数（1〜100）",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "name": "log",
+        "description": "モデレーションログの通知先",
+        "options": [
+          {
+            "type": 1,
+            "name": "set",
+            "description": "モデレーションログの通知先を設定します",
+            "options": [
+              {
+                "channel_types": [
+                  0
+                ],
+                "name": "channel",
+                "description": "通知先チャンネル",
+                "required": true,
+                "type": 7
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "name": "disable",
+            "description": "モデレーションログを止めます",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "name": "mod",
+    "description": "モデレーション（警告・タイムアウト・キック・BAN・削除）",
+    "type": 1
+  },
+  {
+    "options": [
+      {
+        "type": 1,
+        "name": "status",
+        "description": "現在の段階と設定を表示します",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "on",
+        "description": "レイドモードを手動で発動します",
+        "options": [
+          {
+            "max_value": 720,
+            "min_value": 5,
+            "type": 4,
+            "name": "minutes",
+            "description": "継続時間（分）。省略時は設定値（既定60）",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "off",
+        "description": "レイドモードを解除し、適用した変更をすべて戻します",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "set",
+        "description": "検知の閾値などを設定します（管理者）",
+        "options": [
+          {
+            "min_value": 1,
+            "type": 4,
+            "name": "watch-joins",
+            "description": "注意：5分間の参加数",
+            "required": false
+          },
+          {
+            "min_value": 1,
+            "type": 4,
+            "name": "alert-1min",
+            "description": "警戒：1分間の参加数",
+            "required": false
+          },
+          {
+            "min_value": 1,
+            "type": 4,
+            "name": "alert-5min",
+            "description": "警戒：5分間の参加数",
+            "required": false
+          },
+          {
+            "max_value": 100,
+            "min_value": 1,
+            "type": 4,
+            "name": "young-percent",
+            "description": "注意：作成7日未満の割合（%）",
+            "required": false
+          },
+          {
+            "name": "auto-activate",
+            "description": "二重条件での自動発動を有効化",
+            "required": false,
+            "type": 5
+          },
+          {
+            "name": "gating-always",
+            "description": "隔離を常時有効化",
+            "required": false,
+            "type": 5
+          },
+          {
+            "max_value": 21600,
+            "min_value": 0,
+            "type": 4,
+            "name": "slowmode-seconds",
+            "description": "レイドモード中の低速モード（秒）",
+            "required": false
+          },
+          {
+            "max_value": 720,
+            "min_value": 5,
+            "type": 4,
+            "name": "duration-minutes",
+            "description": "レイドモードの既定継続時間（分）",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "setup",
+        "description": "対象チャンネルとロールを設定します（管理者）",
+        "options": [
+          {
+            "channel_types": [
+              0
+            ],
+            "name": "slowmode-channel",
+            "description": "低速モードの対象チャンネル（呼ぶたびに追加）",
+            "required": false,
+            "type": 7
+          },
+          {
+            "channel_types": [
+              0
+            ],
+            "name": "verify-channel",
+            "description": "認証ボタンを置くチャンネル",
+            "required": false,
+            "type": 7
+          },
+          {
+            "name": "talk-role",
+            "description": "認証通過で付与する発言用ロール",
+            "required": false,
+            "type": 8
+          },
+          {
+            "name": "quarantine-role",
+            "description": "隔離中に付与するロール",
+            "required": false,
+            "type": 8
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "watch-off",
+        "description": "検知の通知を一時的に止めます（記録は続けます・管理者）",
+        "options": [
+          {
+            "max_value": 1440,
+            "min_value": 1,
+            "type": 4,
+            "name": "minutes",
+            "description": "停止する時間（分、既定120）",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "name": "raid",
+    "description": "レイド防御（参加バースト検知・レイドモード・隔離認証）",
+    "default_member_permissions": "1099511627776",
+    "type": 1
+  },
+  {
+    "options": [
+      {
+        "type": 1,
+        "name": "set",
+        "description": "視聴中ステータスの文言を設定します（Bot全体に適用）",
+        "options": [
+          {
+            "type": 3,
+            "name": "text",
+            "description": "表示する文言（例：まぶさばを見守り中）",
+            "required": true,
+            "max_length": 128
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "show",
+        "description": "現在の視聴中ステータスを表示します",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "reset",
+        "description": "視聴中ステータスを既定（まぶさばを見守り中）に戻します",
+        "options": []
+      }
+    ],
+    "name": "watching",
+    "description": "視聴中ステータス（○○を視聴中）を設定します",
+    "default_member_permissions": "32",
+    "type": 1
+  },
+  {
+    "options": [],
+    "name": "ping",
+    "description": "mabubot-guard の応答状態を確認します",
+    "type": 1
+  },
+  {
+    "options": [],
+    "name": "help",
+    "description": "mabubot-guard のコマンド一覧を表示します",
+    "type": 1
+  }
+]

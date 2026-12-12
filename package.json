@@ -1,0 +1,32 @@
+{
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  },
+  "description": "Discord bot: moderation, anti-spam, raid defence and watching status. Punitive actions are opt-in. TypeScript + discord.js + SQLite (node:sqlite).",
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "dist/src/index.js",
+  "name": "mabubot-guard",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "node scripts/check-boundaries.mjs && node scripts/check-public.mjs",
+    "clear:commands": "tsx src/discord/clear-commands.ts",
+    "dev": "tsx src/index.ts",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"scripts/*.mjs\" \"deploy/*.cjs\" \"package.json\" \"tsconfig.json\" \".github/workflows/*.yml\" \".github/dependabot.yml\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"scripts/*.mjs\" \"deploy/*.cjs\" \"package.json\" \"tsconfig.json\" \".github/workflows/*.yml\" \".github/dependabot.yml\"",
+    "start": "node dist/src/index.js",
+    "sync:commands": "tsx src/discord/sync-commands.ts",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

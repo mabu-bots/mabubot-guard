@@ -1,0 +1,17 @@
+# systemd unit template for mabubot-guard. Adjust User and WorkingDirectory.
+[Unit]
+Description=mabubot-guard Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=discord-bot
+WorkingDirectory=/opt/mabubot-guard
+EnvironmentFile=/opt/mabubot-guard/.env
+ExecStart=/usr/bin/node dist/src/index.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
