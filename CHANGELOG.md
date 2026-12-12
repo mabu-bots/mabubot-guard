@@ -1,6 +1,11 @@
 # 変更履歴（CHANGELOG）
 
-## Unreleased
+## v2.0.0 - 2026-12-12
+
+First release of the redesigned implementation. Commands, user-facing
+strings, and data formats preserve parity with the previous release,
+while the internal structure and safe defaults were rebuilt.
+
 
 ### 変更
 
